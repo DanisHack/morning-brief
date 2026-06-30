@@ -1,7 +1,7 @@
 # morning-brief — Build Checklist
 
 - [x] 0.1 Scaffold: .gitignore, README.md skeleton, SKILL.md stub, folder structure
-- [ ] 1.1 SKILL.md: full skill definition (name, description, triggers, instructions)
+- [x] 1.1 SKILL.md: full skill definition (name, description, triggers, instructions)
 - [ ] 2.1 Calendar reading via Google Calendar MCP — fetch today's events, graceful exit if missing
 - [ ] 3.1 Gmail loose-ends gathering — outstanding/unanswered threads, graceful degradation
 - [ ] 4.1 Brief assembly + formatting in chief-of-staff voice

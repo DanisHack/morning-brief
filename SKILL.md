@@ -15,21 +15,7 @@ Assembles a daily brief from the founder's Google Calendar and Gmail. One run, o
 
 You are assembling a morning brief for a solo founder. Follow these steps exactly.
 
-### Step 1 — Check connectors
-
-Before fetching any data, confirm which MCP connectors are available:
-
-1. **Google Calendar**: Try calling `mcp__claude_ai_Google_Calendar__list_events` with today's date range. If the tool is not available or returns an authorization error, print exactly:
-
-   ```
-   Calendar is not connected. Connect Google Calendar in Claude settings (MCP connectors), then run this again.
-   ```
-
-   Then stop. Do not continue without calendar access.
-
-2. **Gmail**: Try calling `mcp__claude_ai_Gmail__search_threads` with a simple query. If the tool is not available or returns an authorization error, note internally that Gmail is unavailable. Do NOT stop — proceed with calendar only, and note in the brief that mail was not read.
-
-### Step 2 — Fetch today's calendar
+### Step 1 — Fetch today's calendar
 
 Call `mcp__claude_ai_Google_Calendar__list_events` with:
 - `startTime`: today at 00:00:00 in the user's local timezone (use system date)
@@ -37,7 +23,15 @@ Call `mcp__claude_ai_Google_Calendar__list_events` with:
 - `pageSize`: 50
 - `orderBy`: "startTime"
 
-Collect all events. For each event, note:
+**If this call fails** (tool not available, authorization error, or MCP server error), print exactly:
+
+```
+Calendar is not connected. Connect Google Calendar in Claude settings (MCP connectors), then run this again.
+```
+
+Then stop. Do not continue without calendar access. Calendar is the minimum required connector.
+
+**If it succeeds**, collect all events. For each event, note:
 - Title (summary)
 - Start and end time
 - Attendees (if any)
@@ -46,23 +40,21 @@ Collect all events. For each event, note:
 
 If there are recurring all-day events that are clearly not actionable (birthdays, holidays), note them but deprioritize them.
 
-### Step 3 — Fetch Gmail loose ends (skip if Gmail unavailable)
+### Step 2 — Fetch Gmail loose ends
 
-Make these calls to surface what might need attention:
+Attempt the following calls. If the first call fails (tool not available, authorization error), set Gmail as unavailable and skip the rest of this step. You will note in the brief that mail was not read. Do NOT stop — a calendar-only brief is still useful.
+
+Make these calls in parallel to surface what might need attention:
 
 1. **Unanswered inbound threads** (last 2 days): Call `mcp__claude_ai_Gmail__search_threads` with:
    - `query`: "is:inbox is:unread newer_than:2d -in:draft"
    - `pageSize`: 20
 
-2. **Threads you replied to but got a response** (might need follow-up): Call `mcp__claude_ai_Gmail__search_threads` with:
-   - `query`: "is:inbox newer_than:2d is:unread"
-   - `pageSize`: 15
-
-3. **Threads with no reply from others** (things you sent that may be slipping): Call `mcp__claude_ai_Gmail__search_threads` with:
+2. **Threads with no reply from others** (things you sent that may be slipping): Call `mcp__claude_ai_Gmail__search_threads` with:
    - `query`: "in:sent newer_than:3d"
    - `pageSize`: 15
 
-For the sent threads, cross-reference: if you sent something 2-3 days ago and haven't received a reply in that thread, flag it as potentially slipping.
+For the sent threads, cross-reference: if you sent something 2-3 days ago and there is no newer reply from the recipient in that thread, flag it as potentially slipping.
 
 For each relevant thread, note:
 - Subject
@@ -72,7 +64,7 @@ For each relevant thread, note:
 
 Use `mcp__claude_ai_Gmail__get_thread` on any thread where the subject/snippet alone isn't enough to determine relevance. Read up to 5 threads this way; don't over-fetch.
 
-### Step 4 — Classify and prioritize
+### Step 3 — Classify and prioritize
 
 Sort everything you gathered into these buckets:
 
@@ -84,7 +76,7 @@ Sort everything you gathered into these buckets:
 
 If nothing is urgent, say so plainly. Don't manufacture urgency.
 
-### Step 5 — Write the brief
+### Step 4 — Write the brief
 
 Output the brief following these rules exactly:
 
@@ -116,6 +108,12 @@ LOOSE ENDS
 
 FYI
 [Anything informational. Keep this short or omit it.]
+```
+
+If Gmail was unavailable, add a single line at the end:
+
+```
+(Mail not read — Gmail is not connected.)
 ```
 
 **Opening line**: Lead with a count of what needs attention. Examples:
