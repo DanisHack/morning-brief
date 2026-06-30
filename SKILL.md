@@ -95,19 +95,32 @@ Output the brief following these rules exactly:
 
 ```
 DECISIONS NEEDED
-[Items that need the founder's call today. Be specific about what the decision is.]
+
+- [What the decision is, who's asking, and when it's needed by.]
+  Example: "Pricing tier for enterprise pilot — Alex needs your call before the 3pm partner sync."
 
 SLIPPING
-[Things that haven't gotten a response or are falling behind. Name who owes what.]
+
+- [What's stalled, who owes it, how long it's been.]
+  Example: "Contract redlines sent to Loom legal Tuesday. No reply in 3 days."
 
 TODAY'S SCHEDULE
-[Chronological. Time — Title — Key attendees or context. One line per event.]
+
+[Chronological. One line per event.]
+  Example:
+  09:00-09:30 — Standup — eng team
+  10:00-11:00 — Partner call (Acme) — you + Sarah
+  14:00-14:30 — 1:1 with Alex
 
 LOOSE ENDS
-[Mail threads or items that aren't urgent but need handling soon.]
+
+- [Mail threads that aren't urgent but need handling soon.]
+  Example: "Thread from investor re: board deck edits — 2 days old, no reply from you."
 
 FYI
-[Anything informational. Keep this short or omit it.]
+
+- [Informational only. One line each.]
+  Example: "AWS bill notification arrived. No action needed."
 ```
 
 If Gmail was unavailable, add a single line at the end:
