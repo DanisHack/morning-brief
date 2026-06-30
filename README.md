@@ -106,3 +106,15 @@ The brief format and voice are defined in `SKILL.md`. You can edit:
 The voice rules (no emoji, no hype, direct) are there to keep the brief scannable. Change them if you want, but the brief works best when it's plain.
 
 Look for the `PLACEHOLDER` comment in `SKILL.md` — that's where your custom format goes.
+
+## What this does NOT do
+
+This skill produces one brief, one time, when you ask for it. That's the whole scope. Specifically:
+
+- **It does not remember yesterday's brief.** Each run starts fresh. It doesn't know what it told you last time or whether you acted on it.
+- **It does not run on its own each morning.** You invoke it; it runs. There is no scheduler, no cron, no background process.
+- **It does not know what other skills saw.** If you have an inbox-triage skill, a task manager, or anything else, this skill has no awareness of them. It reads calendar and mail directly, every time.
+- **It does not modify anything.** Read-only. It will never create events, send mail, or change labels.
+- **It does not work with anything other than Google.** No Outlook, no iCloud, no generic calendar abstraction. Google Calendar and Gmail only.
+
+The gap between "I got one brief" and "my day is actually managed" is orchestration: memory across sessions, integration between skills, running without being asked. That's a system, not a single skill. This skill is one instrument. It does its job and stops.
